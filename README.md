@@ -1,23 +1,30 @@
 # CRuntimeMonitor
 
-ROS Runtime Monitor for CLI
+ROS RQT Runtime Monitor for CLI
 
-## Install Depend
+![demo](demo.png)
 
-- ROS Noetic
+### Depend
 
 - python3
+- ROS Noetic
 
-- natsort
+## Setup
 
-  ```bash
-  $ pip install natsort
-  ```
+```bash
+$ bash setup.sh
+```
 
 ## Usage
 
 ```bash
-$ ./cruntime_monitor.py
+$ cruntime_monitor
+```
+
+## Uninstall
+
+```bash
+$ sudo rm /usr/local/bin/cruntime_monitor
 ```
 
 ---

@@ -180,7 +180,7 @@ class CRuntimeMonitor:
                 namelen = nlen
 
         dt = datetime.fromtimestamp(self.current_stamp)
-        print()
+        self.printLine()
         print(f' stamp : {self.current_stamp:<20} ({dt:%Y/%m/%d %H:%M:%S})')
         self.printLine()
         header = f'\033[37;44m LEVEL   {"NODE_NAME: DIAG_NAME":<{namelen}} : MESSAGE'
