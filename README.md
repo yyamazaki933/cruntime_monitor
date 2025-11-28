@@ -19,6 +19,8 @@ $ bash setup.sh
 
 ```bash
 $ cruntime_monitor
+# or
+$ cruntime_monitor -t /diagnostics/hoge
 ```
 
 ## Uninstall
