@@ -181,10 +181,11 @@ class CRuntimeMonitor:
 
         dt = datetime.fromtimestamp(self.current_stamp)
         self.printLine()
-        print(f' stamp : {self.current_stamp:<20} ({dt:%Y/%m/%d %H:%M:%S})')
+        header1 = f' stamp : {self.current_stamp:<20} ({dt:%Y/%m/%d %H:%M:%S})'
+        self.printLimited(f"{header1}")
         self.printLine()
-        header = f'\033[37;44m LEVEL   {"NODE_NAME: DIAG_NAME":<{namelen}} : MESSAGE'
-        print(f"{header:<{self.columns}}{N}")
+        header2 = f'\033[37;44m LEVEL   {"NODE_NAME: DIAG_NAME":<{namelen}} : MESSAGE'
+        self.printLimited(f"{header2:<{self.columns+11}}")
 
         contents = []
         for _, status in sort_diaglist:
@@ -231,17 +232,25 @@ class CRuntimeMonitor:
         idx = 0
         for text in contents:
             if idx >= self.conts_offset and idx < (contents_area + self.conts_offset):
-                if len(text) > self.columns:
-                    text = text[:self.columns] + N
-                print(text)
+                self.printLimited(text)
             idx += 1
+
+
+    def printLimited(self, text:str):
+        esc_len = 0
+        for esc_code in re.finditer(r'\x1b\[[0-9;]+m', text):
+            esc_len += len(esc_code.group())
+        col_limit = self.columns + esc_len
+        if len(text) > col_limit:
+            text = text[:col_limit]
+        print(text + N)
 
 
     def printLine(self, char:str='―', col:str=''):
         if col:
-            print(col + (char*self.columns) + N)
+            self.printLimited(col + (char*self.columns))
         else:
-            print(char * self.columns)
+            self.printLimited(char*self.columns)
 
 
     def timer2Callback(self, e):
